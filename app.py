@@ -5,8 +5,11 @@ import uuid
 import datetime
 import logging
 import sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from azure.storage.blob import BlobServiceClient
 from utils.logger import setup_logger
+from services.extract_data import extract_data
+
 # Setup Logging
 
 # Load environment variables
@@ -15,6 +18,9 @@ logger = setup_logger('app', 'app.log')
 # Azure Storage Configuration
 AZURE_STORAGE_CONNECTION_STRING = os.getenv("AZURE_STORAGE_CONNECTION_STRING")
 AZURE_STORAGE_CONTAINER_NAME = os.getenv("AZURE_STORAGE_CONTAINER_NAME")
+
+st.text(AZURE_STORAGE_CONNECTION_STRING)
+st.text(AZURE_STORAGE_CONTAINER_NAME)
 
 if not AZURE_STORAGE_CONNECTION_STRING or not AZURE_STORAGE_CONTAINER_NAME:
     st.error("Azure Storage Configuration is missing!")
@@ -31,6 +37,16 @@ else:
             logging.info(f"Uploading {unique_filename} to blob storage...")
             blob_client.upload_blob(file_obj, overwrite=True)
             logging.info(f"Successfully uploaded {unique_filename} to blob storage.")
+            try:
+                extraction_result = extract_data(unique_filename)
+
+                if extraction_result.get("status") == "success":
+                    logging.info(f"Extraction completed successfully. Extracted data stored in: {extraction_result.get('blob_name')}")
+                else:
+                    logging.error(f"Extraction failed for {unique_filename}. Reason: {extraction_result.get('message')}")
+
+            except Exception as e:
+                logging.exception(f"Unhandled error in blob trigger function for blob {myblob.name}: {str(e)}")
             return True, unique_filename, None
         except Exception as e:
             logging.error(f"Error uploading {unique_filename} to blob storage: {str(e)}")
