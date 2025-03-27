@@ -19,8 +19,6 @@ logger = setup_logger('app', 'app.log')
 AZURE_STORAGE_CONNECTION_STRING = os.getenv("AZURE_STORAGE_CONNECTION_STRING")
 AZURE_STORAGE_CONTAINER_NAME = os.getenv("AZURE_STORAGE_CONTAINER_NAME")
 
-st.text(AZURE_STORAGE_CONNECTION_STRING)
-st.text(AZURE_STORAGE_CONTAINER_NAME)
 
 if not AZURE_STORAGE_CONNECTION_STRING or not AZURE_STORAGE_CONTAINER_NAME:
     st.error("Azure Storage Configuration is missing!")
@@ -41,17 +39,16 @@ else:
                 extraction_result = extract_data(unique_filename)
 
                 if extraction_result.get("status") == "success":
-                    logging.info(f"Extraction completed successfully. Extracted data stored in: {extraction_result.get('blob_name')}")
+                    st.success(f"Extraction completed successfully. Extracted data stored in: {extraction_result.get('blob_name')}")
                 else:
-                    logging.error(f"Extraction failed for {unique_filename}. Reason: {extraction_result.get('message')}")
+                    st.error(f"Extraction failed for {unique_filename}. Reason: {extraction_result.get('message')}")
 
             except Exception as e:
-                logging.exception(f"Unhandled error in blob trigger function for blob {myblob.name}: {str(e)}")
+                st.error(f"Unhandled error in blob trigger function for blob {unique_filename}: {str(e)}")
             return True, unique_filename, None
         except Exception as e:
-            logging.error(f"Error uploading {unique_filename} to blob storage: {str(e)}")
+            st.error(f"Error uploading {unique_filename} to blob storage: {str(e)}")
             return False, None, str(e)
-
     # Streamlit App
     st.title("Upload and Process Loss Run Reports")
 

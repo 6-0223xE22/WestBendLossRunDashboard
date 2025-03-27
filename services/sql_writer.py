@@ -80,9 +80,11 @@ def insert_claims_data_to_azure(data_list):
 
         conn.commit()
         logger.info("✅ All records inserted successfully into Azure SQL Database.")
+        return {"status": "success"}  # ✅
 
     except Exception as e:
         logger.error(f"❌ General Error inserting data into Azure SQL: {e}")
+        return {"status": "error", "message": str(e)}  # ✅
 
     finally:
         if 'cursor' in locals():
