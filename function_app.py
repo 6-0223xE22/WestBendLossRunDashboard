@@ -36,3 +36,12 @@ def blob_trigger(myblob: func.InputStream):
 
     except Exception as e:
         logging.exception(f"Unhandled error in blob trigger function for blob {myblob.name}: {str(e)}")
+
+
+
+@app.blob_trigger(arg_name="myblob", path="lossrundashboard/{name}",
+                               connection="lossrunextraction_STORAGE") 
+def BlobTrigger(myblob: func.InputStream):
+    logging.info(f"Python blob trigger function processed blob"
+                f"Name: {myblob.name}"
+                f"Blob Size: {myblob.length} bytes")

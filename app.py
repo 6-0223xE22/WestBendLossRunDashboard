@@ -6,12 +6,12 @@ import datetime
 import logging
 import sys
 from azure.storage.blob import BlobServiceClient
-
+from utils.logger import setup_logger
 # Setup Logging
 
 # Load environment variables
 dotenv.load_dotenv()
-
+logger = setup_logger('app', 'app.log')
 # Azure Storage Configuration
 AZURE_STORAGE_CONNECTION_STRING = os.getenv("AZURE_STORAGE_CONNECTION_STRING")
 AZURE_STORAGE_CONTAINER_NAME = os.getenv("AZURE_STORAGE_CONTAINER_NAME")

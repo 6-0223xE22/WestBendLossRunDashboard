@@ -3,3 +3,14 @@
 # Manually managing azure-functions-worker may cause unexpected issues
 
 azure-functions
+azure-functions
+azure-storage-blob
+openai
+langchain
+langchain-openai
+pydantic>=2.0
+python-dotenv
+PyMuPDF  
+pdfplumber  
+streamlit
+pyodbc 
