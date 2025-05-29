@@ -181,7 +181,7 @@ with col2:
         }
     </style>
     <div class="caption-container">
-        ⚠️ Dashboard access requires a valid Coforge ID and a PowerBI Pro License.
+        <b>⚠️ Dashboard access requires a valid PowerBI PRO License.</b>
     </div>
     """, unsafe_allow_html=True)
 
