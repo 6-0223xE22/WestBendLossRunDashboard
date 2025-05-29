@@ -92,7 +92,7 @@ st.markdown("""
 # -------------------------------
 # Two-Column Layout
 # -------------------------------
-col1, col2 = st.columns([1,0.4])
+col1, col2 = st.columns([1,0.7])
 
 # === File Upload Column ===
 with col1:
@@ -181,7 +181,7 @@ with col2:
         }
     </style>
     <div class="caption-container">
-        ⚠️ Dashboard access requires a valid Coforge ID.
+        ⚠️ Dashboard access requires a valid Coforge ID and a PowerBI Pro License.
     </div>
     """, unsafe_allow_html=True)
 
