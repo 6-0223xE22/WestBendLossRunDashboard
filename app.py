@@ -164,7 +164,7 @@ with col2:
 
     <div class="dashboard-container">
         <img src="https://raw.githubusercontent.com/6-0223xE22/Images/main/Logo.png" alt="Dashboard Logo">
-        <a href="https://app.powerbi.com/reportEmbed?reportId=553b3b31-12c2-41a2-b02d-315313807e4e&autoAuth=true&ctid=b727a530-a0d5-4fb8-bd40-d8f9763e97db"
+        <a href="https://app.powerbi.com/reportEmbed?reportId=8c7a6109-a2a7-4ff2-825f-69c746d5fdd7&autoAuth=true&ctid=b727a530-a0d5-4fb8-bd40-d8f9763e97db"
            target="_blank">
             <button class="dashboard-button">🔍 Open Dashboard in Power BI</button>
         </a>
