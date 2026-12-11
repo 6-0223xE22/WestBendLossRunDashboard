@@ -76,6 +76,7 @@ jobs:
               cat > "$S" <<'START'
           #!/bin/bash
           cd "$(dirname "$0")"
+          export HOME="$PWD/.ailab-home"; mkdir -p "$HOME"
           exec .venv/bin/python -m streamlit run __APP__ --server.port "${PORT:-8501}" --server.address 127.0.0.1 --server.headless true --browser.gatherUsageStats false
           START
               sed -i "s|__APP__|$(basename "$APPF")|" "$S"
@@ -83,12 +84,14 @@ jobs:
               cat > "$S" <<'START'
           #!/bin/bash
           cd "$(dirname "$0")"
+          export HOME="$PWD/.ailab-home"; mkdir -p "$HOME"
           exec .venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port "${PORT:-8000}"
           START
             elif [ -f "$2/package.json" ] && grep -q '"start"' "$2/package.json"; then
               cat > "$S" <<'START'
           #!/bin/bash
           cd "$(dirname "$0")"
+          export HOME="$PWD/.ailab-home"; mkdir -p "$HOME"
           exec npm start
           START
             else
